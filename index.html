@@ -19,17 +19,25 @@ nav{min-height:78px;display:flex;justify-content:space-between;align-items:cente
 .logo{font-size:19px;font-weight:800;color:var(--gold)}
 .logo small{display:block;font-size:9px;letter-spacing:3px;color:#aaa}
 .navlinks{display:flex;gap:24px;align-items:center;font-size:13px}
-.btn{display:inline-block;padding:13px 22px;background:var(--gold);color:#111;border-radius:30px;font-weight:800;border:0;cursor:pointer;transition:.3s}
+.btn{display:inline-block;padding:13px 22px;background:var(--gold);color:#111;border-radius:30px;font-weight:800;border:0;cursor:pointer;transition:.3s;position:relative;overflow:hidden}
 .btn:hover{transform:translateY(-4px);box-shadow:0 10px 30px rgba(214,173,98,.35)}
 .btn.green{background:#20c767;color:#fff}
 .btn.outline{border:1px solid #ffffff55;background:transparent;color:#fff}
-.hero{min-height:92vh;display:flex;align-items:center;background:linear-gradient(90deg,#080808 5%,rgba(8,8,8,.86) 48%,rgba(8,8,8,.2)),url('https://topcarspecs.com/manufacturers/toyota/toyota-prado/toyota-prado-land-cruiser/toyota-prado-land-cruiser-2.jpg') center/cover}
+.btn::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:btnShine 3.5s infinite}
+@keyframes btnShine{0%{left:-80%}45%,100%{left:130%}}
+.hero{min-height:92vh;display:flex;align-items:center;background:linear-gradient(90deg,#080808 5%,rgba(8,8,8,.86) 48%,rgba(8,8,8,.2)),url('https://topcarspecs.com/manufacturers/toyota/toyota-prado/toyota-prado-land-cruiser/toyota-prado-land-cruiser-2.jpg') center/cover;animation:heroZoom 18s ease-in-out infinite alternate}
+@keyframes heroZoom{from{background-size:100%}to{background-size:112%}}
 .hero-content{max-width:660px;padding:90px 0;animation:up 1s ease}
 .tagline{color:var(--gold);letter-spacing:4px;font-size:12px;font-weight:800}
 h1{font-size:clamp(45px,7vw,82px);line-height:1.05;margin:20px 0;letter-spacing:-3px}
 h1 span,h2 span{color:var(--gold)}
+h1 span,.logo{background:linear-gradient(90deg,#d6ad62,#fff2cc,#d6ad62);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 3s linear infinite}
+@keyframes shine{to{background-position:200% center}}
 .hero p{color:#ccc;line-height:1.8;max-width:520px}
 .hero-actions{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap}
+.marquee{overflow:hidden;background:linear-gradient(90deg,#d6ad62,#f3d894,#d6ad62);color:#111;font-weight:900;padding:12px 0;white-space:nowrap}
+.marquee div{display:inline-block;animation:marq 18s linear infinite}
+@keyframes marq{to{transform:translateX(-50%)}}
 .stats{background:#121212;border-block:1px solid var(--line);padding:26px 0}
 .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;gap:16px}
 .stats strong{display:block;font-size:28px;color:var(--gold)}
@@ -40,15 +48,16 @@ section{padding:90px 0}
 .section-title p{color:var(--muted)}
 .eyebrow{color:var(--gold);font-size:12px;letter-spacing:3px;text-transform:uppercase;font-weight:800}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.box{padding:28px;background:var(--card);border:1px solid var(--line);border-radius:18px;transition:.3s;line-height:1.7}
+.box{padding:28px;background:var(--card);border:1px solid var(--line);border-radius:18px;transition:.3s;line-height:1.7;position:relative}
 .box:hover{transform:translateY(-7px);border-color:var(--gold)}
-.box i{font-size:26px;color:var(--gold);margin-bottom:16px}
+.box i{font-size:26px;color:var(--gold);margin-bottom:16px;animation:floaty 2.6s ease-in-out infinite}
+@keyframes floaty{50%{transform:translateY(-7px)}}
 .box p{color:var(--muted);font-size:14px}
 .filters{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:30px}
 .filters button{padding:11px 20px;border-radius:30px;border:1px solid #333;background:#111;color:#fff;cursor:pointer;font-weight:800}
 .filters button.on{background:var(--gold);color:#111}
 .fleet{background:#101010}
-.car{background:#181818;border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:.35s}
+.car{background:#181818;border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:.35s;position:relative}
 .car:hover{transform:translateY(-9px);border-color:var(--gold);box-shadow:0 20px 50px #000}
 .car img{width:100%;height:215px;object-fit:cover;transition:.5s}
 .car:hover img{transform:scale(1.06)}
@@ -79,33 +88,38 @@ details p{color:var(--muted);margin-top:10px;line-height:1.7}
 .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px}
 iframe.map{width:100%;height:100%;min-height:320px;border:0;border-radius:18px}
 footer{padding:42px 0 100px;background:#060606;text-align:center;border-top:1px solid var(--line);color:#888;line-height:1.9}
-.whatsapp{position:fixed;bottom:22px;right:22px;background:#20c767;color:#fff;padding:16px 22px;border-radius:40px;font-weight:900;z-index:99;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.whatsapp{position:fixed;bottom:22px;right:22px;background:#20c767;color:#fff;padding:16px 22px;border-radius:40px;font-weight:900;z-index:99;box-shadow:0 10px 30px rgba(0,0,0,.5);animation:pulseWa 1.8s infinite}
+@keyframes pulseWa{50%{transform:scale(1.07);box-shadow:0 0 0 14px rgba(32,199,103,.15)}}
 .reveal{opacity:0;transform:translateY(25px);transition:.8s}
 .reveal.show{opacity:1;transform:none}
 @keyframes up{from{opacity:0;transform:translateY(35px)}to{opacity:1;transform:none}}
+/* CHOTI CAR POPUP */
+#miniCar{position:fixed;left:0;bottom:96px;z-index:200;pointer-events:none;transform:translateX(-220px);opacity:0}
+#miniCar.run{animation:driveCar 8s ease-in-out forwards}
+@keyframes driveCar{0%{transform:translateX(-220px);opacity:1}28%{transform:translateX(calc(50vw - 70px));opacity:1}72%{transform:translateX(calc(50vw - 70px));opacity:1}100%{transform:translateX(110vw);opacity:1}}
+#miniCar .carEmoji{font-size:64px;display:block;transform:scaleX(-1);filter:drop-shadow(0 10px 12px rgba(0,0,0,.6));animation:bounceCar .35s ease-in-out infinite alternate}
+@keyframes bounceCar{to{transform:scaleX(-1) translateY(-4px)}}
+#miniCar .bubble{background:#fff;color:#111;font-weight:900;padding:12px 16px;border-radius:18px 18px 18px 4px;box-shadow:0 16px 40px rgba(0,0,0,.5);margin-bottom:6px;white-space:nowrap;opacity:0;transform:scale(.6) translateY(10px)}
+#miniCar.run .bubble{animation:popBubble 8s ease-in-out forwards}
+@keyframes popBubble{0%,27%{opacity:0;transform:scale(.6) translateY(10px)}34%,68%{opacity:1;transform:scale(1) translateY(0)}74%,100%{opacity:0;transform:scale(.7) translateY(-8px)}}
+#miniCar .bubble small{display:block;color:#20c767;font-size:12px}
 @media(max-width:850px){.navlinks a:not(.book){display:none}.grid{grid-template-columns:repeat(2,1fr)}.booking-grid,.about-grid,.contact-grid{grid-template-columns:1fr}}
-@media(max-width:600px){.grid,.fields,.calc form{grid-template-columns:1fr}.stats-grid{grid-template-columns:repeat(2,1fr)}section{padding:65px 0}.field.full{grid-column:auto}}
+@media(max-width:600px){.grid,.fields,.calc form{grid-template-columns:1fr}.stats-grid{grid-template-columns:repeat(2,1fr)}section{padding:65px 0}.field.full{grid-column:auto}#miniCar{bottom:86px}#miniCar .carEmoji{font-size:50px}#miniCar .bubble{font-size:13px}}
 </style>
 </head>
 <body>
 
-<!-- HEADER -->
 <header>
   <nav class="container">
     <a href="#home" class="logo">ISLAMABAD RENT A CAR<small>PREMIUM MOBILITY</small></a>
     <div class="navlinks">
-      <a href="#home">Home</a>
-      <a href="#services">Services</a>
-      <a href="#fleet">Fleet</a>
-      <a href="#plans">Plans</a>
-      <a href="#reviews">Reviews</a>
-      <a href="#contact">Contact</a>
+      <a href="#home">Home</a><a href="#services">Services</a><a href="#fleet">Fleet</a>
+      <a href="#plans">Plans</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a>
       <a class="btn book" href="#booking">Book Now</a>
     </div>
   </nav>
 </header>
 
-<!-- HERO -->
 <section class="hero" id="home" style="padding:0">
   <div class="container hero-content">
     <div class="tagline">YOUR JOURNEY, OUR PRIORITY</div>
@@ -119,275 +133,177 @@ footer{padding:42px 0 100px;background:#060606;text-align:center;border-top:1px 
   </div>
 </section>
 
-<!-- STATS -->
-<div class="stats">
-  <div class="container stats-grid">
-    <div><strong>500+</strong><small>Happy Clients</small></div>
-    <div><strong>30+</strong><small>Premium Cars</small></div>
-    <div><strong>10+</strong><small>Years Experience</small></div>
-    <div><strong>24/7</strong><small>Customer Support</small></div>
-  </div>
-</div>
+<div class="marquee"><div>🚗 ISLAMABAD RENT A CAR ★ WITH DRIVER ★ SELF DRIVE ★ AIRPORT ★ MURREE ★ WEDDING ★ 24/7 WHATSAPP ★ 🚗 ISLAMABAD RENT A CAR ★ WITH DRIVER ★ SELF DRIVE ★ AIRPORT ★ MURREE ★ WEDDING ★ 24/7 WHATSAPP ★&nbsp;</div></div>
 
-<!-- SERVICES -->
-<section id="services">
-  <div class="container">
-    <div class="section-title">
-      <div class="eyebrow">What we offer</div>
-      <h2>Our Premium <span>Services</span></h2>
-      <p>Travel comfortably, wherever life takes you.</p>
-    </div>
-    <div class="grid">
-      <div class="box reveal"><i class="fa-solid fa-user-tie"></i><h3>With Driver</h3><p>Professional chauffeur, city aur intercity ke liye.</p></div>
-      <div class="box reveal"><i class="fa-solid fa-key"></i><h3>Self Drive</h3><p>CNIC + licence par apni marzi se chalao.</p></div>
-      <div class="box reveal"><i class="fa-solid fa-plane"></i><h3>Airport Transfers</h3><p>Islamabad Airport pickup aur drop, time par.</p></div>
-      <div class="box reveal"><i class="fa-solid fa-road"></i><h3>Intercity Travel</h3><p>Lahore, Murree, Peshawar aur Nathia Gali.</p></div>
-      <div class="box reveal"><i class="fa-solid fa-building"></i><h3>Corporate Rentals</h3><p>Business ke liye flexible transport.</p></div>
-      <div class="box reveal"><i class="fa-solid fa-calendar-days"></i><h3>Long-Term Rental</h3><p>Daily, weekly, monthly, yearly plans.</p></div>
-    </div>
-  </div>
-</section>
+<div class="stats"><div class="container stats-grid">
+  <div><strong>500+</strong><small>Happy Clients</small></div>
+  <div><strong>30+</strong><small>Premium Cars</small></div>
+  <div><strong>10+</strong><small>Years Experience</small></div>
+  <div><strong>24/7</strong><small>Customer Support</small></div>
+</div></div>
 
-<!-- FLEET : REAL CAR IMAGES -->
-<section class="fleet" id="fleet">
-  <div class="container">
-    <div class="section-title">
-      <div class="eyebrow">Our collection</div>
-      <h2>Explore Our <span>Fleet</span></h2>
-      <p>Real car photos, clear prices. Filter dabao, car chuno.</p>
-    </div>
-    <div class="filters">
-      <button class="on" onclick="filterCars('All',this)">All</button>
-      <button onclick="filterCars('Economy',this)">Economy</button>
-      <button onclick="filterCars('Sedan',this)">Sedan</button>
-      <button onclick="filterCars('SUV',this)">SUV</button>
-      <button onclick="filterCars('Van',this)">Van</button>
-    </div>
-    <div class="grid" id="cars"></div>
+<section id="services"><div class="container">
+  <div class="section-title"><div class="eyebrow">What we offer</div><h2>Our Premium <span>Services</span></h2><p>Travel comfortably, wherever life takes you.</p></div>
+  <div class="grid">
+    <div class="box reveal"><i class="fa-solid fa-user-tie"></i><h3>With Driver</h3><p>Professional chauffeur, city aur intercity ke liye.</p></div>
+    <div class="box reveal"><i class="fa-solid fa-key"></i><h3>Self Drive</h3><p>CNIC + licence par apni marzi se chalao.</p></div>
+    <div class="box reveal"><i class="fa-solid fa-plane"></i><h3>Airport Transfers</h3><p>Islamabad Airport pickup aur drop, time par.</p></div>
+    <div class="box reveal"><i class="fa-solid fa-road"></i><h3>Intercity Travel</h3><p>Lahore, Murree, Peshawar aur Nathia Gali.</p></div>
+    <div class="box reveal"><i class="fa-solid fa-building"></i><h3>Corporate Rentals</h3><p>Business ke liye flexible transport.</p></div>
+    <div class="box reveal"><i class="fa-solid fa-calendar-days"></i><h3>Long-Term Rental</h3><p>Daily, weekly, monthly, yearly plans.</p></div>
   </div>
-</section>
+</div></section>
 
-<!-- PRICE CALCULATOR -->
-<section>
-  <div class="container">
-    <div class="calc">
-      <h2>Price Calculator 🧮</h2>
-      <p>Car chuno, din likho, total foran pata chal jayega.</p>
-      <br>
-      <form>
-        <select id="ccar" onchange="calc()"></select>
-        <input id="days" type="number" value="1" min="1" oninput="calc()">
-      </form>
-      <div id="total"></div>
-      <a class="btn" id="calcwa" target="_blank" style="background:#111;color:#fff">Is Price Par Book Karo →</a>
-    </div>
+<section class="fleet" id="fleet"><div class="container">
+  <div class="section-title"><div class="eyebrow">Our collection</div><h2>Explore Our <span>Fleet</span></h2><p>Real car photos, clear prices. Filter dabao, car chuno.</p></div>
+  <div class="filters">
+    <button class="on" onclick="filterCars('All',this)">All</button>
+    <button onclick="filterCars('Economy',this)">Economy</button>
+    <button onclick="filterCars('Sedan',this)">Sedan</button>
+    <button onclick="filterCars('SUV',this)">SUV</button>
+    <button onclick="filterCars('Van',this)">Van</button>
   </div>
-</section>
+  <div class="grid" id="cars"></div>
+</div></section>
 
-<!-- PLANS -->
-<section id="plans" style="padding-top:0">
-  <div class="container">
-    <div class="section-title">
-      <div class="eyebrow">Flexible options</div>
-      <h2>Our Rental <span>Plans</span></h2>
-      <p>Har duration ke liye plan hai.</p>
-    </div>
-    <div class="grid">
-      <div class="box reveal"><h3>Daily Rental</h3><p>Short trips ke liye.</p></div>
-      <div class="box reveal"><h3>Weekly Rental</h3><p>Extended visits ke liye.</p></div>
-      <div class="box reveal"><h3>Fortnightly</h3><p>Do haftay ka plan.</p></div>
-      <div class="box reveal"><h3>Monthly Rental</h3><p>Long stay aur business.</p></div>
-      <div class="box reveal"><h3>Quarterly</h3><p>Long-term solution.</p></div>
-      <div class="box reveal"><h3>Annual Rental</h3><p>Dedicated vehicle.</p></div>
-    </div>
-  </div>
-</section>
+<section><div class="container"><div class="calc">
+  <h2>Price Calculator 🧮</h2>
+  <p>Car chuno, din likho, total foran pata chal jayega.</p><br>
+  <form>
+    <select id="ccar" onchange="calc()"></select>
+    <input id="days" type="number" value="1" min="1" oninput="calc()">
+  </form>
+  <div id="total"></div>
+  <a class="btn" id="calcwa" target="_blank" style="background:#111;color:#fff">Is Price Par Book Karo →</a>
+</div></div></section>
 
-<!-- REVIEWS -->
-<section id="reviews" style="background:#101010">
-  <div class="container">
-    <div class="section-title">
-      <div class="eyebrow">Client reviews</div>
-      <h2>Log Kya <span>Kehte Hain</span> ⭐</h2>
-      <p>Asal Google reviews yahan lagana, ye format hai.</p>
-    </div>
-    <div class="grid">
-      <div class="box reveal"><div class="stars">★★★★★</div><p>"Airport pickup time par tha, Corolla bilkul saaf thi."</p><br><b>Ahmed R. — Islamabad</b></div>
-      <div class="box reveal"><div class="stars">★★★★★</div><p>"Murree ke liye Grand Cabin li, comfort best tha."</p><br><b>Fatima S. — Rawalpindi</b></div>
-      <div class="box reveal"><div class="stars">★★★★★</div><p>"Wedding ke liye Prado book ki, sab khush ho gaye."</p><br><b>Usman K. — G-10</b></div>
-    </div>
+<section id="plans" style="padding-top:0"><div class="container">
+  <div class="section-title"><div class="eyebrow">Flexible options</div><h2>Our Rental <span>Plans</span></h2><p>Har duration ke liye plan hai.</p></div>
+  <div class="grid">
+    <div class="box reveal"><h3>Daily Rental</h3><p>Short trips ke liye.</p></div>
+    <div class="box reveal"><h3>Weekly Rental</h3><p>Extended visits ke liye.</p></div>
+    <div class="box reveal"><h3>Fortnightly</h3><p>Do haftay ka plan.</p></div>
+    <div class="box reveal"><h3>Monthly Rental</h3><p>Long stay aur business.</p></div>
+    <div class="box reveal"><h3>Quarterly</h3><p>Long-term solution.</p></div>
+    <div class="box reveal"><h3>Annual Rental</h3><p>Dedicated vehicle.</p></div>
   </div>
-</section>
+</div></section>
 
-<!-- BOOKING -->
-<section class="booking" id="booking">
-  <div class="container booking-grid">
-    <div>
-      <div class="eyebrow">Make a reservation</div>
-      <h2 style="font-size:45px;margin:15px 0">Ready for your <span>next journey?</span></h2>
-      <p style="color:var(--muted);line-height:1.9">Form bharo, details direct WhatsApp par jayengi.<br>✓ Driver aur self-drive<br>✓ Airport aur intercity<br>✓ Flexible durations</p>
-    </div>
-    <form class="cardform" id="bookingForm">
-      <h3 style="margin-bottom:20px">Book Your Vehicle</h3>
-      <div class="fields">
-        <div class="field"><label>Your Name *</label><input id="name" required placeholder="Full name"></div>
-        <div class="field"><label>Phone *</label><input id="phone" required placeholder="03XX-XXXXXXX"></div>
-        <div class="field"><label>Select Car *</label><select id="car" required></select></div>
-        <div class="field"><label>Option *</label><select id="driver"><option>With Driver</option><option>Self Drive</option></select></div>
-        <div class="field"><label>Pickup Date *</label><input id="date" type="date" required></div>
-        <div class="field"><label>Service *</label><select id="service"><option>Local</option><option>Airport Transfer</option><option>Intercity</option><option>Corporate</option></select></div>
-        <div class="field full"><label>Destination / Details</label><textarea id="details" placeholder="Pickup location aur destination"></textarea></div>
-      </div>
-      <button class="btn green" style="width:100%;margin-top:18px" type="submit">Send Booking on WhatsApp</button>
-    </form>
+<section id="reviews" style="background:#101010"><div class="container">
+  <div class="section-title"><div class="eyebrow">Client reviews</div><h2>Log Kya <span>Kehte Hain</span> ⭐</h2><p>Asal Google reviews yahan lagana, ye format hai.</p></div>
+  <div class="grid">
+    <div class="box reveal"><div class="stars">★★★★★</div><p>"Airport pickup time par tha, Corolla bilkul saaf thi."</p><br><b>Ahmed R. — Islamabad</b></div>
+    <div class="box reveal"><div class="stars">★★★★★</div><p>"Murree ke liye Grand Cabin li, comfort best tha."</p><br><b>Fatima S. — Rawalpindi</b></div>
+    <div class="box reveal"><div class="stars">★★★★★</div><p>"Wedding ke liye Prado book ki, sab khush ho gaye."</p><br><b>Usman K. — G-10</b></div>
   </div>
-</section>
+</div></section>
 
-<!-- FAQ -->
-<section id="faq">
-  <div class="container">
-    <div class="section-title">
-      <div class="eyebrow">FAQ</div>
-      <h2>Common <span>Questions</span></h2>
-      <p>Sawal par tap karo, jawab khul jayega.</p>
-    </div>
-    <details><summary>Self-drive ke liye kya chahiye?</summary><p>Original CNIC + driving licence. Security deposit car ke hisab se hoga.</p></details>
-    <details><summary>Petrol kis ka hoga?</summary><p>Package confirm karte waqt clear kar diya jata hai. Koi hidden charge nahi.</p></details>
-    <details><summary>Advance kitna hai?</summary><p>Booking confirm karne ke liye chhota advance, baqi pickup par.</p></details>
-    <details><summary>Car ghar par mil sakti hai?</summary><p>Islamabad / Rawalpindi me delivery available hai.</p></details>
+<section class="booking" id="booking"><div class="container booking-grid">
+  <div>
+    <div class="eyebrow">Make a reservation</div>
+    <h2 style="font-size:45px;margin:15px 0">Ready for your <span>next journey?</span></h2>
+    <p style="color:var(--muted);line-height:1.9">Form bharo, details direct WhatsApp par jayengi.<br>✓ Driver aur self-drive<br>✓ Airport aur intercity<br>✓ Flexible durations</p>
   </div>
-</section>
+  <form class="cardform" id="bookingForm">
+    <h3 style="margin-bottom:20px">Book Your Vehicle</h3>
+    <div class="fields">
+      <div class="field"><label>Your Name *</label><input id="name" required placeholder="Full name"></div>
+      <div class="field"><label>Phone *</label><input id="phone" required placeholder="03XX-XXXXXXX"></div>
+      <div class="field"><label>Select Car *</label><select id="car" required></select></div>
+      <div class="field"><label>Option *</label><select id="driver"><option>With Driver</option><option>Self Drive</option></select></div>
+      <div class="field"><label>Pickup Date *</label><input id="date" type="date" required></div>
+      <div class="field"><label>Service *</label><select id="service"><option>Local</option><option>Airport Transfer</option><option>Intercity</option><option>Corporate</option></select></div>
+      <div class="field full"><label>Destination / Details</label><textarea id="details" placeholder="Pickup location aur destination"></textarea></div>
+    </div>
+    <button class="btn green" style="width:100%;margin-top:18px" type="submit">Send Booking on WhatsApp</button>
+  </form>
+</div></section>
 
-<!-- ABOUT -->
-<section id="about" style="padding-top:0">
-  <div class="container about-grid">
-    <img loading="lazy" src="https://topcarspecs.com/manufacturers/toyota/toyota-prado/toyota-prado-land-cruiser/toyota-prado-land-cruiser-2.jpg" alt="【entity-Toyota¦canonical_name=Toyota】 Prado">
-    <div>
-      <div class="eyebrow">Who we are</div>
-      <h2 style="font-size:40px;margin:15px 0">Your Trusted <span>Travel Partner</span></h2>
-      <p style="color:var(--muted);line-height:1.9;margin-bottom:20px">Families, corporate clients aur tourists ke liye reliable rental service, G-10 Markaz Islamabad se.</p>
-      <a href="#booking" class="btn">Book a Car</a>
-    </div>
-  </div>
-</section>
+<section id="faq"><div class="container">
+  <div class="section-title"><div class="eyebrow">FAQ</div><h2>Common <span>Questions</span></h2><p>Sawal par tap karo, jawab khul jayega.</p></div>
+  <details><summary>Self-drive ke liye kya chahiye?</summary><p>Original CNIC + driving licence. Security deposit car ke hisab se hoga.</p></details>
+  <details><summary>Petrol kis ka hoga?</summary><p>Package confirm karte waqt clear kar diya jata hai. Koi hidden charge nahi.</p></details>
+  <details><summary>Advance kitna hai?</summary><p>Booking confirm karne ke liye chhota advance, baqi pickup par.</p></details>
+  <details><summary>Car ghar par mil sakti hai?</summary><p>Islamabad / Rawalpindi me delivery available hai.</p></details>
+</div></section>
 
-<!-- CONTACT -->
-<section id="contact" style="background:#111">
-  <div class="container">
-    <div class="section-title">
-      <div class="eyebrow">Get in touch</div>
-      <h2>Contact <span>Us</span></h2>
-      <p>24/7 available hain.</p>
-    </div>
-    <div class="contact-grid">
-      <div class="box">
-        <h3>Islamabad Rent A Car</h3>
-        <p style="margin-top:16px">📍 Office No. 02, Adnan Plaza, G-10 Markaz, Islamabad</p>
-        <p>📞 <a href="tel:+923335935157">0333-5935157</a></p>
-        <p>📞 <a href="tel:+923485239847">0348-5239847</a></p>
-        <p>🕐 Open 24/7 — WhatsApp booking available</p>
-      </div>
-      <iframe class="map" title="G-10 Markaz map" loading="lazy" src="https://maps.google.com/maps?q=G-10%20Markaz%20Islamabad&output=embed"></iframe>
-    </div>
+<section id="about" style="padding-top:0"><div class="container about-grid">
+  <img loading="lazy" src="https://topcarspecs.com/manufacturers/toyota/toyota-prado/toyota-prado-land-cruiser/toyota-prado-land-cruiser-2.jpg" alt="【entity-Toyota¦canonical_name=Toyota】 Prado">
+  <div>
+    <div class="eyebrow">Who we are</div>
+    <h2 style="font-size:40px;margin:15px 0">Your Trusted <span>Travel Partner</span></h2>
+    <p style="color:var(--muted);line-height:1.9;margin-bottom:20px">Families, corporate clients aur tourists ke liye reliable rental service, G-10 Markaz Islamabad se.</p>
+    <a href="#booking" class="btn">Book a Car</a>
   </div>
-</section>
+</div></section>
+
+<section id="contact" style="background:#111"><div class="container">
+  <div class="section-title"><div class="eyebrow">Get in touch</div><h2>Contact <span>Us</span></h2><p>24/7 available hain.</p></div>
+  <div class="contact-grid">
+    <div class="box">
+      <h3>Islamabad Rent A Car</h3>
+      <p style="margin-top:16px">📍 Office No. 02, Adnan Plaza, G-10 Markaz, Islamabad</p>
+      <p>📞 <a href="tel:+923335935157">0333-5935157</a></p>
+      <p>📞 <a href="tel:+923485239847">0348-5239847</a></p>
+      <p>🕐 Open 24/7 — WhatsApp booking available</p>
+    </div>
+    <iframe class="map" title="G-10 Markaz map" loading="lazy" src="https://maps.google.com/maps?q=G-10%20Markaz%20Islamabad&output=embed"></iframe>
+  </div>
+</div></section>
 
 <footer>
   <div class="logo">ISLAMABAD RENT A CAR</div>
   <p>Premium mobility. Comfortable journeys. Reliable service.</p>
   <p>© 2026 Islamabad Rent A Car</p>
 </footer>
+
+<div id="miniCar">
+  <div class="bubble">🎉 Car Rent Karwa Li!<small>Ab aap bhi book karo → WhatsApp</small></div>
+  <span class="carEmoji">🚗</span>
+</div>
 <a class="whatsapp" href="https://wa.me/923335935157">💬 WhatsApp</a>
 
 <script>
 const WHATSAPP = "923335935157";
-
 const CARS = [
-  {
-    name: "Suzuki Alto",
-    type: "Economy",
-    price: 4000,
-    specs: ["4 Seats", "Petrol", "AC", "2 Bags"],
-    img: "https://cache4.pakwheels.com/system/car_generation_pictures/16749/original/Cover.jpg?1768990406"
-  },
-  {
-    name: "【entity-Toyota¦canonical_name=Toyota】 Corolla / Yaris",
-    type: "Sedan",
-    price: 6500,
-    specs: ["5 Seats", "Petrol", "AC", "3 Bags"],
-    img: "https://prima-bh.com/wp-content/uploads/2021/03/Corolla.jpg"
-  },
-  {
-    name: "【entity-Honda¦canonical_name=Honda】 Civic",
-    type: "Sedan",
-    price: 8000,
-    specs: ["5 Seats", "Petrol", "AC", "3 Bags"],
-    img: "https://hillzcdn.ca/tdotcars1/thumb-2025-Honda-Civic-5935159057782196.jpg"
-  },
-  {
-    name: "【entity-Toyota¦canonical_name=Toyota】 Prado",
-    type: "SUV",
-    price: 15000,
-    specs: ["7 Seats", "Diesel", "AC", "4 Bags"],
-    img: "https://topcarspecs.com/manufacturers/toyota/toyota-prado/toyota-prado-land-cruiser/toyota-prado-land-cruiser-2.jpg"
-  },
-  {
-    name: "【entity-Toyota¦canonical_name=Toyota】 Grand Cabin",
-    type: "Van",
-    price: 12000,
-    specs: ["12 Seats", "Diesel", "AC", "6 Bags"],
-    img: "https://img.gogo-tour.com/app_photo/company/car_aqua/plan/plan_thumbnail_1565jp.png?v=20241004151006"
-  },
-  {
-    name: "Toyota Coaster",
-    type: "Van",
-    price: 18000,
-    specs: ["22 Seats", "Diesel", "AC", "Group"],
-    img: "https://global.toyota/pages/news/images/2016/12/22/1300/cst1612_02_s.jpg"
-  },
+  {name:"Suzuki Alto",type:"Economy",price:4000,specs:["4 Seats","Petrol","AC","2 Bags"],img:"https://wheelsbuster.com/wp-content/uploads/2024/11/New-Suzuki-Alto-Price.jpg"},
+  {name:"Toyota Corolla / Yaris",type:"Sedan",price:6500,specs:["5 Seats","Petrol","AC","3 Bags"],img:"https://prima-bh.com/wp-content/uploads/2021/03/Corolla.jpg"},
+  {name:"Honda Civic",type:"Sedan",price:8000,specs:["5 Seats","Petrol","AC","3 Bags"],img:"https://hillzcdn.ca/tdotcars1/thumb-2025-Honda-Civic-5935159057782196.jpg"},
+  {name:"【entity-Toyota Prado¦canonical_name=Toyota】",type:"SUV",price:15000,specs:["7 Seats","Diesel","AC","4 Bags"],img:"https://topcarspecs.com/manufacturers/toyota/toyota-prado/toyota-prado-land-cruiser/toyota-prado-land-cruiser-2.jpg"},
+  {name:"【entity-Toyota Grand Cabin¦canonical_name=Toyota】",type:"Van",price:12000,specs:["12 Seats","Diesel","AC","6 Bags"],img:"https://img.gogo-tour.com/app_photo/company/car_aqua/plan/plan_thumbnail_1565jp.png?v=20241004151006"},
+  {name:"【entity-Toyota Coaster¦canonical_name=Toyota】",type:"Van",price:18000,specs:["22 Seats","Diesel","AC","Group"],img:"https://global.toyota/pages/news/images/2016/12/22/1300/cst1612_02_s.jpg"}
 ];
-
-function formatPrice(n) {
-  return "PKR " + n.toLocaleString();
-}
-
-function renderCars(list) {
-  document.getElementById("cars").innerHTML = list.map(function(c) {
-    return `
-      <article class="car reveal show">
-        <img loading="lazy" src="${c.img}" alt="${c.name}">
-        <div class="car-info">
-          <div class="category">${c.type}</div>
-          <h3>${c.name}</h3>
-          <div class="specs">${c.specs.map(s => `<span>${s}</span>`).join("")}</div>
-          <div class="price-row">
-            <div class="price">${formatPrice(c.price)}<small>per day</small></div>
-            <button class="btn" onclick="bookCar('${c.name}')">Book Now</button>
-          </div>
+function formatPrice(n){return "PKR " + n.toLocaleString();}
+function renderCars(list){
+  document.getElementById("cars").innerHTML = list.map(function(c){
+    return `<article class="car reveal show">
+      <img loading="lazy" src="${c.img}" alt="${c.name}">
+      <div class="car-info">
+        <div class="category">${c.type}</div>
+        <h3>${c.name}</h3>
+        <div class="specs">${c.specs.map(s=>`<span>${s}</span>`).join("")}</div>
+        <div class="price-row">
+          <div class="price">${formatPrice(c.price)}<small>per day</small></div>
+          <button class="btn" onclick="bookCar('${c.name}')">Book Now</button>
         </div>
-      </article>`;
+      </div>
+    </article>`;
   }).join("");
 }
-
-function filterCars(type, btn) {
-  document.querySelectorAll(".filters button").forEach(b => b.classList.remove("on"));
+function filterCars(type,btn){
+  document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("on"));
   btn.classList.add("on");
-  renderCars(type === "All" ? CARS : CARS.filter(c => c.type === type));
+  renderCars(type==="All" ? CARS : CARS.filter(c=>c.type===type));
 }
-
 renderCars(CARS);
-
-const options = CARS.map((c,i) => `<option value="${i}">${c.name} — ${formatPrice(c.price)}/day</option>`).join("");
+const options = CARS.map((c,i)=>`<option value="${i}">${c.name} — ${formatPrice(c.price)}/day</option>`).join("");
 document.getElementById("car").innerHTML = options;
 document.getElementById("ccar").innerHTML = options;
-
-function bookCar(name) {
-  const i = CARS.findIndex(c => c.name === name);
-  document.getElementById("car").value = i;
+function bookCar(name){
+  document.getElementById("car").value = CARS.findIndex(c=>c.name===name);
   document.getElementById("booking").scrollIntoView({behavior:"smooth"});
 }
-
-function calc() {
+function calc(){
   const c = CARS[document.getElementById("ccar").value];
   const d = Math.max(1, document.getElementById("days").value || 1);
   const total = c.price * d;
@@ -395,10 +311,8 @@ function calc() {
   document.getElementById("calcwa").href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent("Assalamualaikum, mujhe " + c.name + " " + d + " din ke liye chahiye. Total " + formatPrice(total));
 }
 calc();
-
 document.getElementById("date").min = new Date().toISOString().split("T")[0];
-
-document.getElementById("bookingForm").addEventListener("submit", function(e) {
+document.getElementById("bookingForm").addEventListener("submit",function(e){
   e.preventDefault();
   const get = id => document.getElementById(id).value.trim();
   const c = CARS[get("car")];
@@ -410,15 +324,22 @@ document.getElementById("bookingForm").addEventListener("submit", function(e) {
     "Date: " + get("date") + "\n" +
     "Service: " + get("service") + "\n" +
     "Details: " + (get("details") || "Not provided");
-  window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg), "_blank");
+  window.open("https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg),"_blank");
 });
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{ if(entry.isIntersecting) entry.target.classList.add("show"); });
+},{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
 
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) entry.target.classList.add("show");
-  });
-}, {threshold: .12});
-document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+/* Choti car: pehli dafa 4 second baad, phir har 2 minute baad */
+function showMiniCar(){
+  const el = document.getElementById("miniCar");
+  el.classList.remove("run");
+  void el.offsetWidth;
+  el.classList.add("run");
+}
+setTimeout(showMiniCar,4000);
+setInterval(showMiniCar,120000);
 </script>
 </body>
 </html>
