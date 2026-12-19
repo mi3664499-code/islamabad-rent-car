@@ -1,0 +1,317 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Islamabad Rent A Car | Premium Rentals</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+:root {
+ --bg:#080808; --card:#151515; --gold:#d6ad62;
+ --white:#fff; --muted:#aaa;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);font-family:Manrope,sans-serif}
+a{text-decoration:none;color:inherit}
+.container{width:min(1150px,92%);margin:auto}
+header{position:sticky;top:0;z-index:100;background:#090909ed;backdrop-filter:blur(15px);border-bottom:1px solid #ffffff18}
+nav{height:78px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:19px;font-weight:800;color:var(--gold)}
+.logo small{display:block;font-size:9px;letter-spacing:3px;color:#aaa}
+.navlinks{display:flex;gap:25px;align-items:center;font-size:13px}
+.navlinks a:hover{color:var(--gold)}
+.btn{display:inline-block;padding:13px 22px;background:var(--gold);color:#111;border-radius:30px;font-weight:800;border:0;cursor:pointer;transition:.3s}
+.btn:hover{transform:translateY(-4px);box-shadow:0 10px 30px #d6ad6240}
+.hero{min-height:650px;display:flex;align-items:center;background:linear-gradient(90deg,#080808 5%,#080808dc 45%,#08080830),url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=2000&q=90') center/cover}
+.hero-content{max-width:650px;padding:90px 0;animation:up 1s ease}
+.tagline{color:var(--gold);letter-spacing:4px;font-size:12px;font-weight:bold}
+h1{font-size:clamp(45px,7vw,82px);line-height:1.05;margin:20px 0;letter-spacing:-4px}
+h1 span,h2 span{color:var(--gold)}
+.hero p{color:#ccc;line-height:1.8;max-width:500px}
+.hero-actions{display:flex;gap:15px;margin-top:30px;flex-wrap:wrap}
+.outline{border:1px solid #ffffff55;background:transparent;color:white}
+section{padding:90px 0}
+.section-title{text-align:center;margin-bottom:45px}
+.section-title h2{font-size:clamp(30px,5vw,48px);margin:12px 0}
+.section-title p{color:var(--muted);font-size:14px}
+.eyebrow{color:var(--gold);font-size:12px;letter-spacing:3px;text-transform:uppercase}
+.stats{background:#121212;border-block:1px solid #ffffff15;padding:25px 0}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);text-align:center}
+.stats strong{display:block;font-size:27px;color:var(--gold)}
+.stats small{color:var(--muted)}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.service{padding:28px;background:var(--card);border:1px solid #ffffff12;border-radius:18px;transition:.3s}
+.service:hover{transform:translateY(-7px);border-color:var(--gold)}
+.service i{font-size:26px;color:var(--gold);margin-bottom:18px}
+.service h3{margin-bottom:10px}
+.service p{font-size:13px;color:var(--muted);line-height:1.8}
+.fleet{background:#101010}
+.cars{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.car{background:#181818;border:1px solid #ffffff12;border-radius:20px;overflow:hidden;transition:.35s}
+.car:hover{transform:translateY(-9px);border-color:var(--gold);box-shadow:0 20px 50px #000}
+.car img{width:100%;height:210px;object-fit:cover;transition:.5s}
+.car:hover img{transform:scale(1.06)}
+.car-info{padding:22px}
+.car-info h3{font-size:20px;margin-bottom:8px}
+.category{color:var(--gold);font-size:10px;letter-spacing:2px;text-transform:uppercase}
+.specs{display:flex;gap:13px;color:#aaa;font-size:11px;margin:17px 0;padding-bottom:17px;border-bottom:1px solid #ffffff15}
+.specs i{color:var(--gold)}
+.price-row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.price{font-size:19px;color:var(--gold);font-weight:800}
+.price small{display:block;font-size:10px;color:#aaa;font-weight:400}
+.price-row .btn{padding:10px 14px;font-size:11px}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.plan{background:var(--card);padding:25px;border-radius:16px;border:1px solid #ffffff15}
+.plan h3{margin-bottom:10px}.plan p{color:var(--muted);font-size:13px}
+.plan strong{display:block;color:var(--gold);margin-top:15px}
+.booking{background:linear-gradient(120deg,#19150f,#0d0d0d)}
+.booking-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.booking h2{font-size:45px;margin:15px 0}
+.booking p{color:var(--muted);line-height:1.8}
+form{background:#171717;border:1px solid #d6ad6255;padding:28px;border-radius:20px}
+form h3{margin-bottom:20px;font-size:23px}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field label{display:block;font-size:11px;margin-bottom:7px;color:#ccc}
+.field input,.field select,.field textarea{width:100%;padding:13px;background:#252525;color:white;border:1px solid #ffffff20;border-radius:9px;outline:none}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)}
+.field.full{grid-column:1/-1}
+.field textarea{min-height:75px}
+form button{width:100%;margin-top:18px}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+.about-grid img{width:100%;height:390px;object-fit:cover;border-radius:20px}
+.about-grid h2{font-size:40px;margin:15px 0}
+.about-grid p{color:var(--muted);line-height:1.9;margin-bottom:15px}
+.contact{background:#111}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.contact-box{padding:30px;background:#191919;border-radius:18px}
+.contact-box p{margin:18px 0;color:#ccc;line-height:1.8}
+.contact-box i{color:var(--gold);margin-right:10px}
+footer{padding:40px 0;background:#060606;text-align:center;border-top:1px solid #ffffff15}
+footer p{color:#888;font-size:12px;margin-top:12px}
+.whatsapp{position:fixed;bottom:22px;right:22px;background:#20c767;color:white;width:58px;height:58px;border-radius:50%;display:grid;place-items:center;font-size:27px;z-index:99;box-shadow:0 5px 25px #20c76755}
+.reveal{opacity:0;transform:translateY(25px);transition:.8s}
+.reveal.show{opacity:1;transform:none}
+@keyframes up{from{opacity:0;transform:translateY(35px)}to{opacity:1;transform:none}}
+@media(max-width:850px){
+ .navlinks{gap:12px;font-size:11px}
+ .cars{grid-template-columns:repeat(2,1fr)}
+ .services{grid-template-columns:repeat(2,1fr)}
+ .booking-grid,.about-grid{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+ .navlinks a:not(.book){display:none}
+ .hero{min-height:600px;background-position:65%}
+ .stats-grid{grid-template-columns:repeat(2,1fr);gap:20px}
+ .cars,.services,.plans,.contact-grid{grid-template-columns:1fr}
+ .fields{grid-template-columns:1fr}
+ .field.full{grid-column:auto}
+ section{padding:65px 0}
+ .booking h2{font-size:36px}
+ .about-grid img{height:270px}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header>
+<nav class="container">
+<a href="#home" class="logo">ISLAMABAD RENT A CAR<small>PREMIUM MOBILITY</small></a>
+<div class="navlinks">
+<a href="#home">Home</a><a href="#services">Services</a>
+<a href="#fleet">Fleet</a><a href="#plans">Plans</a>
+<a href="#about">About</a><a href="#contact">Contact</a>
+<a class="btn book" href="#booking">Book Now</a>
+</div>
+</nav>
+</header>
+
+<section class="hero" id="home">
+<div class="container hero-content">
+<div class="tagline">YOUR JOURNEY, OUR PRIORITY</div>
+<h1>Drive Your<br><span>Dream Journey.</span></h1>
+<p>Experience premium car rental services in Islamabad. Choose from our fleet of comfortable vehicles, with a driver or self-drive.</p>
+<div class="hero-actions">
+<a href="#booking" class="btn">Book Your Car <i class="fa-solid fa-arrow-right"></i></a>
+<a href="#fleet" class="btn outline">Explore Fleet</a>
+</div>
+</div>
+</section>
+
+<div class="stats"><div class="container stats-grid">
+<div><strong>500+</strong><small>Happy Clients*</small></div>
+<div><strong>30+</strong><small>Premium Cars*</small></div>
+<div><strong>10+</strong><small>Years Experience*</small></div>
+<div><strong>24/7</strong><small>Customer Support</small></div>
+</div></div>
+
+<section id="services">
+<div class="container">
+<div class="section-title"><div class="eyebrow">What we offer</div><h2>Our Premium <span>Services</span></h2><p>Travel comfortably, wherever life takes you.</p></div>
+<div class="services">
+<div class="service reveal"><i class="fa-solid fa-user-tie"></i><h3>With Driver</h3><p>Professional chauffeur services for comfortable city and intercity journeys.</p></div>
+<div class="service reveal"><i class="fa-solid fa-key"></i><h3>Self Drive</h3><p>Enjoy freedom and flexibility with our self-drive rental options.</p></div>
+<div class="service reveal"><i class="fa-solid fa-plane"></i><h3>Airport Transfers</h3><p>Reliable Islamabad airport pickups and drop-offs.</p></div>
+<div class="service reveal"><i class="fa-solid fa-road"></i><h3>Intercity Travel</h3><p>Travel to Lahore, Murree, Peshawar and other cities.</p></div>
+<div class="service reveal"><i class="fa-solid fa-building"></i><h3>Corporate Rentals</h3><p>Flexible transport solutions for businesses and organizations.</p></div>
+<div class="service reveal"><i class="fa-solid fa-calendar-days"></i><h3>Long-Term Rental</h3><p>Daily, weekly, monthly and yearly rental arrangements.</p></div>
+</div>
+</div>
+</section>
+
+<section class="fleet" id="fleet">
+<div class="container">
+<div class="section-title"><div class="eyebrow">Our collection</div><h2>Explore Our <span>Fleet</span></h2><p>Find the perfect vehicle for your next journey.</p></div>
+<div class="cars">
+
+<div class="car reveal">
+<img loading="lazy" src="https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=900&q=85" alt="Suzuki Alto">
+<div class="car-info"><div class="category">Economy</div><h3>Suzuki Alto</h3><div class="specs"><span><i class="fa-solid fa-users"></i> 4 Seats</span><span><i class="fa-solid fa-gas-pump"></i> Petrol</span></div><div class="price-row"><div class="price">PKR 4,000<small>Starting / day</small></div><button class="btn" onclick="book('Suzuki Alto')">Book Now</button></div></div>
+</div>
+
+<div class="car reveal">
+<img loading="lazy" src="https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=900&q=85" alt="Toyota Corolla">
+<div class="car-info"><div class="category">Executive Sedan</div><h3>Toyota Corolla / Yaris</h3><div class="specs"><span><i class="fa-solid fa-users"></i> 5 Seats</span><span><i class="fa-solid fa-gas-pump"></i> Petrol</span></div><div class="price-row"><div class="price">PKR 6,500<small>Starting / day</small></div><button class="btn" onclick="book('Toyota Corolla / Yaris')">Book Now</button></div></div>
+</div>
+
+<div class="car reveal">
+<img loading="lazy" src="https://images.unsplash.com/photo-1594070319944-7c0cbebb6f58?auto=format&fit=crop&w=900&q=85" alt="Honda Civic">
+<div class="car-info"><div class="category">Premium Sedan</div><h3>Honda Civic</h3><div class="specs"><span><i class="fa-solid fa-users"></i> 5 Seats</span><span><i class="fa-solid fa-gas-pump"></i> Petrol</span></div><div class="price-row"><div class="price">PKR 8,000<small>Starting / day</small></div><button class="btn" onclick="book('Honda Civic')">Book Now</button></div></div>
+</div>
+
+<div class="car reveal">
+<img loading="lazy" src="https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=900&q=85" alt="Toyota Prado">
+<div class="car-info"><div class="category">Luxury SUV</div><h3>Toyota Prado</h3><div class="specs"><span><i class="fa-solid fa-users"></i> 7 Seats</span><span><i class="fa-solid fa-gas-pump"></i> Diesel</span></div><div class="price-row"><div class="price">PKR 15,000<small>Starting / day</small></div><button class="btn" onclick="book('Toyota Prado')">Book Now</button></div></div>
+</div>
+
+<div class="car reveal">
+<img loading="lazy" src="https://images.unsplash.com/photo-1566933293069-b55c7f326dd4?auto=format&fit=crop&w=900&q=85" alt="Toyota Grand Cabin">
+<div class="car-info"><div class="category">Family Van</div><h3>Toyota Grand Cabin</h3><div class="specs"><span><i class="fa-solid fa-users"></i> Group Travel</span><span><i class="fa-solid fa-gas-pump"></i> Diesel</span></div><div class="price-row"><div class="price">PKR 12,000<small>Starting / day</small></div><button class="btn" onclick="book('Toyota Grand Cabin')">Book Now</button></div></div>
+</div>
+
+<div class="car reveal">
+<img loading="lazy" src="https://images.unsplash.com/photo-1570125909232-eb263c188f7e?auto=format&fit=crop&w=900&q=85" alt="Toyota Coaster">
+<div class="car-info"><div class="category">Group Transport</div><h3>Toyota Coaster</h3><div class="specs"><span><i class="fa-solid fa-users"></i> Large Group</span><span><i class="fa-solid fa-gas-pump"></i> Diesel</span></div><div class="price-row"><div class="price">PKR 18,000<small>Starting / day</small></div><button class="btn" onclick="book('Toyota Coaster')">Book Now</button></div></div>
+</div>
+
+</div>
+<p style="color:#999;font-size:11px;margin-top:20px">*Starting rates are indicative. Confirm availability, vehicle specifications and final pricing with our team. Images are illustrative.</p>
+</div>
+</section>
+
+<section id="plans">
+<div class="container">
+<div class="section-title"><div class="eyebrow">Flexible options</div><h2>Our Rental <span>Plans</span></h2></div>
+<div class="plans">
+<div class="plan"><h3>Daily Rental</h3><p>Perfect for short trips and daily travel.</p><strong>Standard rates</strong></div>
+<div class="plan"><h3>Weekly Rental</h3><p>Ideal for extended visits and tours.</p><strong>Custom quote</strong></div>
+<div class="plan"><h3>Fortnightly Rental</h3><p>Convenient two-week rental arrangements.</p><strong>Custom quote</strong></div>
+<div class="plan"><h3>Monthly Rental</h3><p>Great for longer stays and business.</p><strong>Custom quote</strong></div>
+<div class="plan"><h3>Quarterly Rental</h3><p>Long-term transport solutions.</p><strong>Custom quote</strong></div>
+<div class="plan"><h3>Annual Rental</h3><p>Dedicated vehicle arrangements.</p><strong>Custom quote</strong></div>
+</div>
+</div>
+</section>
+
+<section class="booking" id="booking">
+<div class="container booking-grid">
+<div>
+<div class="eyebrow">Make a reservation</div>
+<h2>Ready for your <span>next journey?</span></h2>
+<p>Fill out the booking form. Your details will be sent directly to our WhatsApp team for confirmation.</p>
+<p style="margin-top:20px"><i class="fa-solid fa-check" style="color:var(--gold)"></i> Driver and self-drive options</p>
+<p><i class="fa-solid fa-check" style="color:var(--gold)"></i> Airport and intercity transfers</p>
+<p><i class="fa-solid fa-check" style="color:var(--gold)"></i> Flexible rental durations</p>
+</div>
+<form id="bookingForm">
+<h3>Book Your Vehicle</h3>
+<div class="fields">
+<div class="field"><label>Your Name *</label><input id="name" required placeholder="Full name"></div>
+<div class="field"><label>Phone Number *</label><input id="phone" required placeholder="03XX-XXXXXXX"></div>
+<div class="field"><label>Select Car *</label><select id="car" required><option value="">Choose car</option><option>Suzuki Alto</option><option>Toyota Corolla / Yaris</option><option>Honda Civic</option><option>Toyota Prado</option><option>Toyota Grand Cabin</option><option>Toyota Coaster</option></select></div>
+<div class="field"><label>Rental Option *</label><select id="driver" required><option value="">Choose option</option><option>With Driver</option><option>Self Drive</option></select></div>
+<div class="field"><label>Pickup Date *</label><input id="date" type="date" required></div>
+<div class="field"><label>Service *</label><select id="service" required><option value="">Choose service</option><option>Local</option><option>Airport Transfer</option><option>Intercity</option><option>Corporate</option></select></div>
+<div class="field full"><label>Destination / Additional Details</label><textarea id="details" placeholder="Pickup location and destination"></textarea></div>
+</div>
+<button class="btn" type="submit">Send Booking on WhatsApp <i class="fa-brands fa-whatsapp"></i></button>
+</form>
+</div>
+</section>
+
+<section id="about">
+<div class="container about-grid">
+<img loading="lazy" src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1000&q=85" alt="Premium rental car">
+<div><div class="eyebrow">Who we are</div><h2>Your Trusted <span>Travel Partner</span></h2>
+<p>Islamabad Rent a Car provides rental and transportation services for individuals, families, corporate clients and tourists.</p>
+<p>From everyday city travel to long-distance road journeys, our rental options are designed to make your journey convenient.</p>
+<a href="#booking" class="btn">Book a Car</a></div>
+</div>
+</section>
+
+<section class="contact" id="contact">
+<div class="container">
+<div class="section-title"><div class="eyebrow">Get in touch</div><h2>Contact <span>Us</span></h2></div>
+<div class="contact-grid">
+<div class="contact-box">
+<h3>Islamabad Rent A Car</h3>
+<p><i class="fa-solid fa-location-dot"></i> Office No. 02, Adnan Plaza, G-10 Markaz, Islamabad</p>
+<p><i class="fa-solid fa-phone"></i> <a href="tel:03335931557">0333-5935157</a></p>
+<p><i class="fa-solid fa-phone"></i> <a href="tel:03485239847">0348-5239847</a></p>
+<p><i class="fa-brands fa-whatsapp"></i> WhatsApp booking available</p>
+<p><i class="fa-solid fa-clock"></i> Open 24/7</p>
+<a class="btn" href="https://maps.google.com/?q=G-10+Markaz+Islamabad" target="_blank" rel="noopener">Find Our Location</a>
+</div>
+<iframe title="G-10 Markaz Islamabad map" style="width:100%;height:300px;border:0;border-radius:18px" loading="lazy" src="https://maps.google.com/maps?q=G-10%20Markaz%20Islamabad&output=embed"></iframe>
+</div>
+</div>
+</section>
+
+<footer>
+<div class="container">
+<div class="logo">ISLAMABAD RENT A CAR</div>
+<p>Premium mobility. Comfortable journeys. Reliable service.</p>
+<p>© <span id="year"></span> Islamabad Rent A Car. All rights reserved.</p>
+</div>
+</footer>
+
+<a class="whatsapp" href="https://wa.me/923335935157" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+
+<script>
+const WHATSAPP="923335935157";
+document.getElementById("year").textContent=new Date().getFullYear();
+
+function book(car){
+ document.getElementById("car").value=car;
+ document.getElementById("booking").scrollIntoView({behavior:"smooth"});
+}
+
+document.getElementById("bookingForm").addEventListener("submit",function(e){
+ e.preventDefault();
+ const get=id=>document.getElementById(id).value.trim();
+ const message=
+ `NEW BOOKING REQUEST - ISLAMABAD RENT A CAR\n\n`+
+ `Name: ${get("name")}\nPhone: ${get("phone")}\n`+
+ `Vehicle: ${get("car")}\nOption: ${get("driver")}\n`+
+ `Pickup Date: ${get("date")}\nService: ${get("service")}\n`+
+ `Details: ${get("details")||"Not provided"}`;
+ window.open("https://wa.me/"+WHATSAPP+"?text="+encodeURIComponent(message),"_blank");
+});
+
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){
+   entry.target.classList.add("show");
+   observer.unobserve(entry.target);
+  }
+ });
+},{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>observer.observe(el));
+
+document.getElementById("date").min=new Date().toISOString().split("T")[0];
+</script>
+</body>
+</html>
